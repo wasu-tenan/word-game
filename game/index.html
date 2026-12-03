@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letterfall — Anagram Avalanche</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="hud">
+    <div class="brand">
+      <div class="brand-title">LETTERFALL</div>
+      <div class="brand-sub">anagram avalanche</div>
+    </div>
+    <div class="hud-stats">
+      <div class="stat"><label>Score</label><b id="score">0</b></div>
+      <div class="stat"><label>Time</label><b id="timer">2:00</b></div>
+      <div class="stat"><label>Combo</label><b id="combo">×1.00</b><span id="combo-sub">build a streak</span></div>
+      <div class="stat"><label>Best word</label><b id="best">—</b></div>
+      <div class="stat"><label>Level</label><b id="level">Lv 1</b><span><span id="words-count">0</span> words</span></div>
+    </div>
+    <div class="hud-buttons">
+      <button id="pause-btn" class="btn small" type="button">⏸ Pause (Space)</button>
+      <button id="sound-btn" class="btn small" type="button" aria-pressed="true">🔊 Sound on</button>
+      <button id="help-btn" class="btn small" type="button">❓ How to play</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="play">
+      <div id="board-wrap">
+        <div id="board"></div>
+        <div id="banner"><div id="banner-title"></div><div id="banner-sub"></div></div>
+      </div>
+
+      <div class="tray-zone">
+        <div class="tray-row">
+          <div id="tray"></div>
+          <div id="float-points"></div>
+        </div>
+        <div class="tray-word-line">Your word: <b id="tray-word"></b></div>
+        <div class="tray-buttons">
+          <button id="submit-btn" class="btn primary" type="button" disabled>Submit word ⏎</button>
+          <button id="clear-btn" class="btn" type="button" disabled>Clear (Esc)</button>
+        </div>
+        <p id="message" class="message info">Welcome to Letterfall!</p>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <h2>Words found</h2>
+        <ol id="found-list"></ol>
+      </div>
+      <div class="panel howto-mini">
+        <h2>How to play</h2>
+        <ul>
+          <li><b>1.</b> Letters rain down in 7 columns. Click tiles — or type letters — to spell a word.</li>
+          <li><b>2.</b> Submit a real word (3+ letters) to clear its tiles. The pile above crashes down.</li>
+          <li><b>3.</b> Longer words pay more. Words in a row within 8s grow your combo multiplier.</li>
+          <li><b>4.</b> Clear a whole column: <b>+50</b>. Clear 5+ tiles at once: <b>AVALANCHE +100</b>.</li>
+          <li><b>5.</b> Survive 2 minutes — or lose if the pile crosses the red line.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <div id="screen-start" class="overlay">
+    <div class="card">
+      <div class="card-kicker">A WORD GAME WITH A FALLING PROBLEM</div>
+      <h1>LETTERFALL</h1>
+      <p class="tagline">Anagram avalanche: letters rain down, you spell words from the pile before it buries you.</p>
+      <div class="rules">
+        <div class="rule"><span class="rule-num">1</span><p><b>Letters fall.</b> Tiles rain into 7 columns and stack up. If the pile crosses the red line, you are buried.</p></div>
+        <div class="rule"><span class="rule-num">2</span><p><b>Spell words.</b> Click tiles — or just type the letters — to build a word of 3 or more letters, then hit <b>Enter</b> to submit it.</p></div>
+        <div class="rule"><span class="rule-num">3</span><p><b>Clear &amp; crash.</b> A good word clears its tiles and the pile above crashes down. Longer words pay more; rare letters pay most.</p></div>
+        <div class="rule"><span class="rule-num">4</span><p><b>Chain combos.</b> Submit words within 8 seconds of each other to grow your combo multiplier. Empty a whole column for <b>+50</b>; clear 5+ tiles at once for an <b>AVALANCHE +100</b>.</p></div>
+      </div>
+      <p class="controls">Controls: click tiles or type letters · <b>Enter</b> submit · <b>Backspace</b> drop a letter · <b>Esc</b> clear · <b>Space</b> pause · 120 seconds on the clock</p>
+      <button id="start-btn" class="btn primary big" type="button">▶ Start the avalanche</button>
+      <p class="fine">1,500+ words inside · no network · no account · just you vs. the rain</p>
+    </div>
+  </div>
+
+  <div id="screen-pause" class="overlay hidden">
+    <div class="card">
+      <h1>PAUSED</h1>
+      <p class="tagline">The rain is holding its breath.</p>
+      <button id="resume-btn" class="btn primary big" type="button">▶ Resume (Space)</button>
+      <button id="quit-btn" class="btn" type="button">Quit to title</button>
+    </div>
+  </div>
+
+  <div id="screen-over" class="overlay hidden">
+    <div class="card">
+      <div class="card-kicker">THE AVALANCHE IS OVER</div>
+      <h1>RESULTS</h1>
+      <p id="final-reason" class="tagline"></p>
+      <div class="final-score"><label>Final score</label><b id="final-score">0</b></div>
+      <div class="final-grid">
+        <div><label>Words found</label><b id="final-words">0</b></div>
+        <div><label>Best word</label><b id="final-best">—</b></div>
+        <div><label>Longest word</label><b id="final-longest">—</b></div>
+        <div><label>Best combo</label><b id="final-combo">×1.00</b></div>
+      </div>
+      <h2>Top words</h2>
+      <ol id="final-list"></ol>
+      <button id="again-btn" class="btn primary big" type="button">↻ Play again (R)</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
